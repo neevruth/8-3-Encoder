@@ -22,8 +22,18 @@
 
 module Encoder(A,Y);
 input [7:0]A;
-output [2:0]Y;
-assign Y[0]=A[1]|A[3]|A[5]|A[7];
-assign Y[1]=A[2]|A[3]|A[6]|A[7];
-assign Y[2]=A[4]|A[6]|A[5]|A[7];
+output reg[2:0]Y;
+always @(*)begin 
+case(A)
+8'b0000_0001 : Y=3'b000;
+8'b0000_0010 : Y=3'b001;
+8'b0000_0100: Y=3'b010;
+8'b0000_1000: Y=3'b011;
+8'b0001_0000 : Y=3'b100;
+8'b0010_0000 : Y=3'b101;
+8'b0100_0000 : Y=3'b110;
+8'b1000_0000 : Y=3'b111;
+default : Y=3'b000;
+endcase
+end 
 endmodule
